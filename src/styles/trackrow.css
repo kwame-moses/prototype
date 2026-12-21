@@ -1,0 +1,7 @@
+.nm-row:hover{background:rgba(244,233,216,0.06)!important}
+.nm-tr{container-type:inline-size}
+@container (max-width: 720px){.nm-tr-hide{display:none!important}}
+/* Older browsers without container queries (Safari 15 and earlier): fall back to screen width */
+@supports not (container-type: inline-size) {
+  @media (max-width: 1040px) { .nm-tr-hide { display: none !important; } }
+}

@@ -1,0 +1,15 @@
+.nm,.nm *{box-sizing:border-box}
+a{color:#F07A52}a:hover{color:#F4E9D8}
+/* layout switches use @media so older iPhones (Safari 15 and earlier) get the phone layout */
+.nm-card:hover{background:#2C2753!important}
+.nm-nav:hover{background:rgba(244,233,216,0.06)!important}
+.nm-tabs{display:none!important}
+.nm-sk{background:linear-gradient(90deg,#221E42 0%,#312B5E 50%,#221E42 100%);background-size:200% 100%;animation:nmsh 1.3s linear infinite}
+@keyframes nmsh{from{background-position:100% 0}to{background-position:-100% 0}}
+@keyframes nmspin{to{transform:rotate(360deg)}}
+.nm-spin{animation:nmspin 0.9s linear infinite}
+@media (prefers-reduced-motion: reduce){.nm-sk,.nm-spin{animation:none}}
+.nm input:focus-visible,.nm button:focus-visible,.nm a:focus-visible,.nm select:focus-visible{outline:2px solid #E8A93A;outline-offset:2px}
+.nm-t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.nm-t tbody tr:last-child td,.nm-t tbody tr:last-child th{border-bottom:0!important}
+@media (max-width: 860px){.nm-side{display:none!important}.nm-tabs{display:flex!important}.nm-hide-sm{display:none!important}.nm-main{padding:18px 16px 40px!important}.nm-stack{flex-direction:column!important;align-items:stretch!important}.nm-pmid{display:none!important}.nm-demo-note{display:none!important}}

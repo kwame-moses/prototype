@@ -1,0 +1,9 @@
+.st,.st *{box-sizing:border-box}
+a{color:#F07A52}a:hover{color:#F4E9D8}
+/* layout switches use @media so older iPhones (Safari 15 and earlier) get the phone layout */
+.st-nav:hover{background:rgba(244,233,216,0.06)!important}
+.st-bar:hover,.st-bar:focus-visible{filter:brightness(1.25)}
+.st input:focus-visible,.st button:focus-visible,.st a:focus-visible,.st select:focus-visible,.st textarea:focus-visible{outline:2px solid #E8A93A;outline-offset:2px}
+.st-t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.st-t tbody tr:last-child td,.st-t tbody tr:last-child th{border-bottom:0!important}
+@media (max-width: 860px){.st-side{width:100%!important;border-right:0!important}.st-stack{flex-direction:column!important;align-items:stretch!important}.st-main{padding:18px 16px 40px!important}}

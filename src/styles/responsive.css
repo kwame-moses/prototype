@@ -1,0 +1,149 @@
+/* ==========================================================================
+   Northern Music · responsive layer
+   Phones 320–430px, tablets 768–1024px, desktop 1280px+.
+   Inline styles in the components hold the desktop design, so rules here use
+   !important to adjust them on smaller screens. Colours and type are unchanged.
+   ========================================================================== */
+
+/* Never allow sideways page scrolling. Wide tables scroll inside their own box.
+   overflow-x: hidden on <html> is the fallback for older phones (iOS 15 and earlier,
+   older Android Chrome); clip is used where supported because it keeps the sticky player working. */
+html { overflow-x: hidden; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@supports (overflow-x: clip) { html, body { overflow-x: clip; } }
+html, body { max-width: 100%; overscroll-behavior-x: none; }
+#root { max-width: 100%; overflow-x: clip; }
+
+/* Pop-up messages never wider than the screen */
+.toast { max-width: calc(100vw - 32px); width: max-content; text-align: center; white-space: normal !important; box-sizing: border-box; }
+
+/* Sideways strips scroll on their own without dragging the page */
+.demo-bar, .side-nav, [style*="overflow-x: auto"] { overscroll-behavior-x: contain; }
+.nm, .st, .ad, .br { max-width: 100%; overflow-x: clip; }
+.nm img, .st img, .ad img, .br img { max-width: 100%; height: auto; }
+
+/* Things that only exist on small screens */
+.nm-show-sm, .nm-tr-sbadge { display: none !important; }
+
+/* Tables keep their columns and scroll sideways with momentum on touch screens */
+[style*="overflow-x: auto"] { -webkit-overflow-scrolling: touch; max-width: 100%; }
+
+/* ---------- Tablet and below (≤ 860px): sidebars become mobile navigation ---------- */
+@media (max-width: 860px) {
+  .nm-show-sm { display: flex !important; }
+
+  /* Studio + Admin: the sidebar becomes a compact header with a sideways-scrolling tab strip */
+  .st-side, .ad-side { gap: 12px !important; padding: 14px 16px 10px !important; border-bottom: 1px solid rgba(244,233,216,0.07); }
+  .side-nav {
+    flex-direction: row !important; flex-wrap: nowrap; overflow-x: auto; gap: 6px !important;
+    margin: 0 -16px; padding: 2px 16px 4px; scrollbar-width: none; scroll-snap-type: x proximity;
+  }
+  .side-nav::-webkit-scrollbar { display: none; }
+  .side-nav > button { flex: 0 0 auto !important; white-space: nowrap; min-height: 44px; scroll-snap-align: start; }
+  .side-note { display: none !important; }
+  .side-cta { display: none !important; } /* same action as the Upload tab */
+  .side-profile { padding: 8px 10px !important; }
+
+  /* Avoid iOS zooming into form fields (needs 16px text) */
+  .nm input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+  .st input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+  .ad input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+  .nm select, .st select, .ad select, .nm textarea, .st textarea, .ad textarea { font-size: 16px !important; }
+
+  /* Comfortable touch targets in the prototype bar */
+  .demo-bar button, .demo-bar a { min-height: 36px; display: inline-flex !important; align-items: center; }
+}
+
+/* ---------- Phones (≤ 600px) ---------- */
+@media (max-width: 600px) {
+  /* Prototype bar: one row that scrolls sideways instead of three stacked rows */
+  .demo-bar { flex-wrap: nowrap !important; overflow-x: auto; gap: 10px !important; padding: 8px 14px !important; scrollbar-width: none; }
+  .demo-bar::-webkit-scrollbar { display: none; }
+  .demo-bar > * { flex-shrink: 0; }
+  .demo-bar .demo-note, .demo-bar .nm-demo-note { display: none !important; }
+
+  /* Main content padding */
+  .nm-main, .st-main, .ad-main { padding: 16px 14px 32px !important; }
+
+  /* Headings scale with the screen */
+  .nm-main h1, .st-main h1, .ad-main h1 { font-size: clamp(28px, 8.4vw, 40px) !important; line-height: 1.08 !important; overflow-wrap: anywhere; }
+  .nm-main h2, .st-main h2, .ad-main h2 { overflow-wrap: anywhere; }
+  .nm-main h2[style*="font-size: 26px"], .nm-main h2[style*="font-size: 28px"],
+  .st-main h2[style*="font-size: 28px"], .ad-main h2[style*="font-size: 28px"] { font-size: 22px !important; }
+
+  /* Rounded panels use less padding */
+  .nm-main section[style*="padding: 32px"], .nm-main div[style*="padding: 32px"] { padding: 20px !important; }
+  .st-main div[style*="padding: 30px"], .ad-main div[style*="padding: 30px"],
+  .st-main div[style*="padding: 28px"], .ad-main div[style*="padding: 28px"],
+  .st-main div[style*="padding: 26px"], .ad-main div[style*="padding: 26px"] { padding: 18px !important; }
+
+  /* Listener: album, playlist, genre and artist cards two per row */
+  .nm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+  .nm-grid > * { min-width: 0; }
+  .nm-grid p { overflow-wrap: anywhere; }
+
+  /* Listener: smaller hero artwork */
+  .nm-hero-art { width: 190px !important; }
+  .nm-hero-art svg { width: 78px; height: 78px; }
+
+  /* Listener top bar */
+  .nm-main > div:first-child { gap: 8px !important; margin-bottom: 18px !important; }
+  .nm-top-btn { padding: 0 14px !important; font-size: 14px !important; }
+
+  /* Player: song + buttons on one line, progress bar full width under it */
+  .nm-pl { flex-wrap: wrap; gap: 6px 10px !important; padding: 10px 14px 8px !important; }
+  .nm-pl-info { flex: 1 1 0 !important; gap: 10px !important; }
+  .nm-pl-cover { width: 44px !important; height: 44px !important; }
+  .nm-pl-ctl { display: contents !important; }
+  .nm-pl-btns { flex: 0 0 auto; gap: 4px !important; }
+  .nm-pl-prog { flex: 1 1 100%; order: 3; max-width: none !important; }
+  .nm-pl-note { flex: 1 1 100%; order: 4; text-align: center; margin-top: -2px; }
+
+  /* Track rows: the song title always gets the space */
+  .nm-row { gap: 10px !important; padding: 8px !important; }
+  .nm-tr-badge { display: none !important; }
+  .nm-tr-sbadge { display: inline-block !important; }
+  .nm-tr-cover { width: 44px !important; height: 44px !important; }
+  .nm-tr-like { width: 40px !important; height: 44px !important; }
+
+  /* Admin: tracklist rows wrap instead of squeezing the song title */
+  .ad-tl { flex-wrap: wrap; row-gap: 4px !important; }
+  .ad-tl > span:nth-child(2) { flex: 1 1 calc(100% - 40px) !important; }
+  .ad-tl > span:nth-child(3) { margin-left: 32px; }
+
+  /* Brand guide */
+  .br { padding: 28px 16px 48px !important; gap: 40px !important; }
+  .br h1 { font-size: clamp(40px, 13vw, 76px) !important; }
+  .br h2 { font-size: clamp(24px, 7vw, 34px) !important; }
+  .br-type-row { flex-wrap: wrap; gap: 4px 20px !important; }
+  .br-type-row > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+  .br-xl { font-size: clamp(36px, 12vw, 64px) !important; }
+  .br-l { font-size: clamp(28px, 9vw, 44px) !important; }
+  .br div[style*="padding: 30px"], .br div[style*="padding: 28px"] { padding: 18px !important; }
+}
+
+/* ---------- Small phones (≤ 400px, e.g. 320–375px Android) ---------- */
+@media (max-width: 400px) {
+  .nm-mlogo-word { display: none; }
+  .nm-plan-badge { display: none; }
+  .nm-tr-n { display: none !important; }
+  .nm-row { gap: 8px !important; }
+  .nm-tr-dur { width: 34px !important; font-size: 12px !important; }
+  .nm-pl-btns > button:first-child, .nm-pl-btns > button:last-child { width: 38px !important; }
+  .nm-grid { gap: 10px !important; }
+  .nm-main section[style*="padding: 32px"], .nm-main div[style*="padding: 32px"] { padding: 16px !important; }
+}
+
+/* ---------- Phone preview page ---------- */
+.pp-frame { width: 414px; max-width: 100%; }
+@media (max-width: 480px) {
+  .pp-wrap { padding: 12px 8px 20px !important; gap: 12px !important; }
+  .pp-frame { padding: 6px !important; border-radius: 28px !important; }
+  .pp-frame iframe { width: 100% !important; height: calc(100vh - 110px) !important; min-height: 520px; border-radius: 22px !important; }
+}
+
+/* ---------- Older phones (iOS 14 and earlier) ---------- */
+/* Square artwork when aspect-ratio is not supported */
+@supports not (aspect-ratio: 1) {
+  [data-ar="1"] { position: relative; height: auto !important; }
+  [data-ar="1"]::before { content: ""; display: block; padding-top: 100%; }
+}

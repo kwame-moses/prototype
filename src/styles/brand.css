@@ -1,0 +1,4 @@
+.br,.br *{box-sizing:border-box}
+.br-sk{background:linear-gradient(90deg,#221E42 0%,#312B5E 50%,#221E42 100%);background-size:200% 100%;animation:brsh 1.3s linear infinite}
+@keyframes brsh{from{background-position:100% 0}to{background-position:-100% 0}}
+@media (prefers-reduced-motion: reduce){.br-sk{animation:none}}
